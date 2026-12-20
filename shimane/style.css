@@ -69,3 +69,13 @@
 .strip img{aspect-ratio:3/4}.tip,.walk{padding:20px 17px}
 .return{gap:24px}.photo img:not(.land){aspect-ratio:auto}.twins img:not(.land){aspect-ratio:3/4}
 }
+
+.sand-layout{display:grid;grid-template-columns:minmax(160px,26%) 1fr;gap:clamp(18px,3vw,38px);align-items:center;max-width:880px;margin:0 auto 64px}
+.sand-layout .tip{margin:0}
+.sand-layout .photo img{aspect-ratio:3/4;object-fit:cover;object-position:center 59%}
+#vivant{margin-bottom:36px;background:#efece3;border-color:#ad8a5e}
+.details-pair.advent{grid-template-columns:1fr 1fr;max-width:850px;align-items:start;row-gap:24px}
+.advent .photo:nth-child(2){grid-row:1;grid-column:2}
+.advent>div{grid-column:1/-1;max-width:650px;margin:auto;padding:0}
+@media(max-width:700px){.sand-layout{grid-template-columns:1fr;margin-bottom:44px}.sand-layout .photo{width:76%;margin:auto}.advent figure{min-width:0}}
+
