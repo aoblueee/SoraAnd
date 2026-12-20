@@ -22,6 +22,7 @@
     .fukushima{background-image:linear-gradient(180deg,rgba(20,42,30,.06),rgba(15,34,28,.5)),url("fukushima/assets/lakeside-small.webp");background-position:center 65%;background-size:cover}
     .nasu{background-image:linear-gradient(180deg,rgba(20,42,30,.03),rgba(15,34,28,.55)),url("nasu/assets/farm-small.webp");background-position:center 66%;background-size:cover}
     .pattaya{background-image:linear-gradient(180deg,rgba(20,42,55,.05),rgba(15,34,44,.45)),url("pattaya/assets/sky-sunset-small.webp");background-position:center 58%;background-size:cover}
+    .shimane{background:linear-gradient(180deg,transparent,rgba(18,31,38,.48)),url("shimane/2313.webp") center 61%/cover}
     .taiwan{background-image:linear-gradient(180deg,rgba(30,18,18,.03),rgba(30,18,18,.6)),url("taiwan/assets/jiufen-lanterns.webp");background-position:center 38%;background-size:cover}
   </style>
 <link rel="stylesheet" href="https://unpkg.com/maplibre-gl@5.6.2/dist/maplibre-gl.css">
@@ -33,7 +34,7 @@
   <main>
     <section class="hero" id="top"><div class="hero-slides" aria-hidden="true"><img class="hero-slide palace" src="travel-slides/palace.webp" alt=""><img class="hero-slide sea-room" src="travel-slides/sea-room.webp" alt=""><img class="hero-slide forest-track" src="travel-slides/forest-track.webp" alt=""><img class="hero-slide steam-valley" src="travel-slides/steam-valley.webp" alt=""><img class="hero-slide jiufen" src="travel-slides/jiufen.webp" alt=""></div><div class="hero-content"><p>sora.and___</p><h1>travel log</h1></div></section>
     <section class="journeys-section">
-      <div class="section-top"><h2>places i've been</h2><span id="trip-count" role="status" aria-live="polite" aria-atomic="true">4 trips</span></div>
+      <div class="section-top"><h2>places i've been</h2><span id="trip-count" role="status" aria-live="polite" aria-atomic="true">6 trips</span></div>
       <div class="journey-filters" role="group" aria-label="旅行の地域で絞り込み" hidden>
         <button class="filter-button" type="button" data-filter="all" aria-pressed="true" aria-controls="journey-grid">すべて</button>
         <button class="filter-button" type="button" data-filter="国内" aria-pressed="false" aria-controls="journey-grid">国内</button>
@@ -47,6 +48,7 @@
       </section>
       <!-- 新しい旅行は data-area に「国内」または「海外」、data-date に YYYY-MM、data-place に共通エリアIDを指定。同エリアの再訪は同じIDにし、新エリアは places に代表座標を追加。冒頭の旅写真は掲載済み旅行の一覧とは独立して選ぶ。 -->
       <div class="journey-grid" id="journey-grid">
+        <a class="journey-card" data-area="国内" data-place="shimane" data-date="2026-12" href="shimane/"><div class="journey-visual shimane"><span class="journey-mark">SHIMANE</span><span class="journey-arrow">↗</span></div><div class="journey-body"><div class="journey-copy"><p>2026 · 島根・出雲〜松江</p><h3>ひとつかみの砂、冬の島根。</h3></div><span class="status published">公開中</span></div></a>
         <a class="journey-card" data-area="海外" data-place="taiwan" data-date="2026-09" href="taiwan/"><div class="journey-visual taiwan"><span class="journey-mark">TAIWAN</span><span class="journey-arrow">↗</span></div><div class="journey-body"><div class="journey-copy"><p>2026 · 台湾・台南〜台北</p><h3>台湾を、南から北へ。</h3></div><span class="status published">公開中</span></div></a>
         <a class="journey-card" data-area="国内" data-place="inawashiro" data-date="2026-09" href="fukushima/"><div class="journey-visual fukushima"><span class="journey-mark">FUKUSHIMA</span><span class="journey-arrow">↗</span></div><div class="journey-body"><div class="journey-copy"><p>2026 · 福島・猪苗代</p><h3>湖と、桃と、星降る夜。</h3></div><span class="status published">公開中</span></div></a>
         <a class="journey-card" data-area="国内" data-place="fuji" data-date="2026-08" href="https://aoblueee.github.io/fujisan_2026/" target="_blank" rel="noreferrer"><div class="journey-visual fuji"><span class="journey-mark">MT. FUJI</span><span class="journey-arrow">↗</span></div><div class="journey-body"><div class="journey-copy"><p>2026 · 静岡・富士山</p><h3>雲の上の朝へ</h3></div><span class="status published">公開中</span></div></a>
@@ -86,7 +88,7 @@
   if(!window.maplibregl){note.textContent='地図を読み込めませんでした。下の旅行一覧からお選びください。';return;}
   const cards=[...document.querySelectorAll('.journey-card')];
   // Shared place IDs deliberately group repeat visits, regardless of year or photo location.
-  const places={taiwan:{name:'台湾',coordinates:[121.52,25.04]},inawashiro:{name:'猪苗代・福島',coordinates:[140.10,37.56]},fuji:{name:'富士山',coordinates:[138.7274,35.3606]},nasu:{name:'那須',coordinates:[140.02,37.05]},pattaya:{name:'パタヤ',coordinates:[100.8825,12.9236]}};
+  const places={shimane:{name:'出雲・松江',coordinates:[132.686,35.402]},taiwan:{name:'台湾',coordinates:[121.52,25.04]},inawashiro:{name:'猪苗代・福島',coordinates:[140.10,37.56]},fuji:{name:'富士山',coordinates:[138.7274,35.3606]},nasu:{name:'那須',coordinates:[140.02,37.05]},pattaya:{name:'パタヤ',coordinates:[100.8825,12.9236]}};
   const trips=cards.filter(c=>places[c.dataset.place]).map(c=>({place:c.dataset.place,area:c.dataset.area,date:c.dataset.date,title:c.querySelector('h3').textContent,url:c.href,image:getComputedStyle(c.querySelector('.journey-visual')).backgroundImage.match(/url\(["']?(.*?)["']?\)/)[1]}));
   const sheet=document.getElementById('atlas-sheet'), list=document.getElementById('sheet-list'), heading=document.getElementById('sheet-title');
   const expand=document.getElementById('atlas-expand');let map,markers=[],selected='all',lastPin=null,frame;
