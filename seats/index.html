@@ -23,9 +23,14 @@ p{font-size:13px;margin:6px 0 18px}
 .strip{display:flex;justify-content:space-evenly;align-items:center}
 .sofa{background:#1e2a38;padding:0 5% 3%;gap:2cqw;border-radius:0 0 10px 10px}
 .guest{display:grid;place-items:center;font-size:5.5cqw;font-weight:700;color:white;width:18cqw;height:18cqw;background:#40352d;border-radius:50%;border:3px double #a79379;box-shadow:0 3px 0 #231c17,0 6px 8px #311d1133}
-.sofa .guest{flex:1;height:15cqw;background:linear-gradient(#415569,#2e4053);border:1px solid #556272;border-radius:9px;box-shadow:0 3px 0 #111b26}
+.sofa .guest{flex:1;height:15cqw}
+.sofa .guest,.side .guest{background:linear-gradient(#415569,#2e4053);border:1px solid #556272;border-radius:9px;box-shadow:0 3px 0 #111b26}
 .middle{display:grid;grid-template-columns:21% 58% 21%;padding:3cqw 0 4cqw}
 .side{flex-direction:column;gap:3cqw}
+.side:not(:empty){background:#1e2a38;border-radius:0 0 12px 12px;margin-top:-6cqw;padding:4cqw 0 2cqw}
+.side .guest{height:20cqw}
+.sofa{border-radius:0}
+.middle .table{margin:0 1.5cqw}
 .table{min-height:41cqw;border-radius:7px;background:repeating-linear-gradient(1deg,transparent 0 6px,#8e431014 7px 8px),linear-gradient(120deg,#e7b471,#d9934d);box-shadow:0 4px #995829,0 7px 9px #70391738;display:flex;flex-direction:column;justify-content:space-between;padding:3cqw 0;color:#552e14;font-size:4cqw}
 .table i{width:6cqw;height:6cqw;border-radius:50%;background:#fff9e9;box-shadow:0 2px 3px #7442}
 .front{padding:0 9%}
@@ -59,29 +64,29 @@ small{display:block;font-size:12px;margin-top:14px;color:#766858}
 <div class="table"><div class="strip plates"></div><b>テーブル</b><div class="strip dishes"></div></div>
 <div class="strip side right"></div></div>
 <div class="strip front"></div>
-<div class="label aisle">手前・撮影側</div>
+<div class="label aisle">手前の丸椅子・撮影側</div>
 </div>
 <button id="draw"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h2c6 0 8 14 14 14h2m-3-3 3 3-3 3M3 19h2q3 0 5-4m4-6q2-4 5-4h2m-3-3 3 3-3 3"/></svg><span>席を決める</span></button>
 <nav hidden><button id="prev">前の席を見る</button><button id="reset">最初から</button></nav>
 <small role="status"></small>
-<details><summary>座席の配置を変更</summary><select aria-label="各辺の人数" id="layout"></select></details>
+<details><summary>ソファ5席の配置を変更</summary><select aria-label="各辺の人数" id="layout"></select></details>
 </main>
 <dialog><strong></strong><p></p><nav><button id="cancel">キャンセル</button><button id="ok">決定</button></nav></dialog>
 <script>
 const $=s=>document.querySelector(s)
-const pref='dinner-single:'+location.hash
+const pref='dinner-sofa5:'+location.hash
 let names=[], rounds=[], pos=-1, key, sofaCount
 try{names=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(location.hash.slice(1)),c=>c.charCodeAt(0))).split(',')}catch{}
 const layout=$('#layout')
-for(const back of [3,2,4])for(const l of [1,0,2])for(const r of [1,0,2]){
+for(const back of [3,5,4,2])for(const l of [1,0,2])for(const r of [1,0,2]){
  const f=7-back-l-r
- if(f<0||f>4)continue
+ if(f!==2)continue
  layout.add(new Option('奥'+back+'人　左'+l+'人　右'+r+'人　手前'+f+'人',[back,l,r,f].join('')))
 }
 try{const saved=localStorage.getItem(pref);if(saved&&[...layout.options].some(o=>o.value===saved))layout.value=saved}catch{}
 function configure(){
  const [b,l,r,f]=[...layout.value].map(Number)
- sofaCount=b
+ sofaCount=b+l+r
  for(const [s,n] of [['.sofa',b],['.left',l],['.right',r],['.front',f]])$(s).innerHTML='<div class="guest">？</div>'.repeat(n)
  $('.plates').innerHTML='<i></i>'.repeat(b)
  $('.dishes').innerHTML='<i></i>'.repeat(f)
