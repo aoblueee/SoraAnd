@@ -19,18 +19,19 @@ p{font-size:13px;margin:6px 0 18px}
 .wall i{width:4cqw;height:6cqw;background:#fff8cb;border:solid #c18c4d;border-width:2px 0;box-shadow:0 0 3cqw 1cqw #ffc35a,0 0 11cqw 4cqw #ff8a235e;border-radius:25%}
 .label{gap:10px;letter-spacing:2px;font-size:clamp(12px,3.5cqw,16px);font-weight:600;height:10cqw}
 .back{background:#1e2a38;color:#fff4db}
-.row{display:grid;grid-template-columns:repeat(4,1fr);padding:0 5%;justify-items:center;align-items:center}
-.sofa{background:#1e2a38;padding-bottom:3%;border-radius:0 0 10px 10px;gap:2px}
-.seat{display:grid;place-items:center;font-size:5.4cqw;font-weight:700;color:white}
-.sofa .seat{width:100%;height:17cqw;background:linear-gradient(#415569,#2e4053);border:1px solid #556272;border-radius:9px;box-shadow:0 3px 0 #111b26}
-.tables{display:flex;gap:4%;padding:4% 5%}
-.table{flex:1;height:28cqw;border-radius:7px;background:repeating-linear-gradient(1deg,transparent 0 6px,#8e431014 7px 8px),linear-gradient(120deg,#e7b471,#d9934d);box-shadow:0 4px #995829,0 7px 9px #70391738;display:grid;grid-template-columns:1fr 1fr;align-items:center;color:#552e14;font-size:4.5cqw}
-.table b{grid-column:span 2;letter-spacing:2px}
-.table i{margin:auto;width:5cqw;height:5cqw;border-radius:50%;background:#fff9e9;border:1px solid #fff;box-shadow:0 1px 2px #71462266;position:relative}
-.table i:after{content:"";position:absolute;left:6cqw;top:0;width:1px;height:5cqw;background:#603820;box-shadow:2px 0 #603820}
-.front{padding-top:1.8%}
-.front .seat{width:18cqw;height:18cqw;background:#40352d;border-radius:50%;border:3px double #a79379;box-shadow:0 3px 0 #231c17,0 6px 8px #311d1133}
-.seat.empty{opacity:.56;font-size:4cqw}
+.wall{height:10cqw}
+.strip{display:flex;justify-content:space-evenly;align-items:center}
+.sofa{background:#1e2a38;padding:0 5% 3%;gap:2cqw;border-radius:0 0 10px 10px}
+.guest{display:grid;place-items:center;font-size:5.5cqw;font-weight:700;color:white;width:18cqw;height:18cqw;background:#40352d;border-radius:50%;border:3px double #a79379;box-shadow:0 3px 0 #231c17,0 6px 8px #311d1133}
+.sofa .guest{flex:1;height:15cqw;background:linear-gradient(#415569,#2e4053);border:1px solid #556272;border-radius:9px;box-shadow:0 3px 0 #111b26}
+.middle{display:grid;grid-template-columns:21% 58% 21%;padding:3cqw 0 4cqw}
+.side{flex-direction:column;gap:3cqw}
+.table{min-height:41cqw;border-radius:7px;background:repeating-linear-gradient(1deg,transparent 0 6px,#8e431014 7px 8px),linear-gradient(120deg,#e7b471,#d9934d);box-shadow:0 4px #995829,0 7px 9px #70391738;display:flex;flex-direction:column;justify-content:space-between;padding:3cqw 0;color:#552e14;font-size:4cqw}
+.table i{width:6cqw;height:6cqw;border-radius:50%;background:#fff9e9;box-shadow:0 2px 3px #7442}
+.front{padding:0 9%}
+details{margin:16px auto 0;font-size:14px}
+summary{cursor:pointer;padding:8px}
+select{font:inherit;font-size:16px;padding:8px;border-radius:8px;max-width:100%;color:inherit;background:white}
 .aisle{color:#715c45;height:13cqw}
 button{border:0;cursor:pointer;color:inherit;font:inherit;touch-action:manipulation}
 #draw{width:100%;padding:16px;background:#ae4528;color:white;border-radius:15px;gap:10px;font-weight:700;font-size:18px;box-shadow:0 3px #83341f;margin-top:18px}
@@ -53,52 +54,57 @@ small{display:block;font-size:12px;margin-top:14px;color:#766858}
 <div class="room">
 <div class="wall"><i></i><i></i><i></i></div>
 <div class="label back">奥の壁・ソファ席</div>
-<div class="row sofa"></div>
-<div class="tables"></div>
-<div class="row front"><div class="seat empty">空席</div></div>
-<div class="label aisle">手前の丸椅子・通路側</div>
+<div class="strip sofa"></div>
+<div class="middle"><div class="strip side left"></div>
+<div class="table"><div class="strip plates"></div><b>テーブル</b><div class="strip dishes"></div></div>
+<div class="strip side right"></div></div>
+<div class="strip front"></div>
+<div class="label aisle">手前・撮影側</div>
 </div>
 <button id="draw"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h2c6 0 8 14 14 14h2m-3-3 3 3-3 3M3 19h2q3 0 5-4m4-6q2-4 5-4h2m-3-3 3 3-3 3"/></svg><span>席を決める</span></button>
 <nav hidden><button id="prev">前の席を見る</button><button id="reset">最初から</button></nav>
 <small role="status"></small>
+<details><summary>座席の配置を変更</summary><select aria-label="各辺の人数" id="layout"></select></details>
 </main>
 <dialog><strong></strong><p></p><nav><button id="cancel">キャンセル</button><button id="ok">決定</button></nav></dialog>
 <script>
 const $=s=>document.querySelector(s)
-for(const side of ['左','右']) $('.tables').innerHTML+='<div class="table"><i></i><i></i><b>'+side+'の卓</b><i></i><i></i></div>'
-const slot='<div class="seat guest">？</div>'
-$('.sofa').innerHTML=slot.repeat(4)
-$('.front').insertAdjacentHTML('beforeend',slot.repeat(3))
-const key='dinner-v2:'+location.hash
-let names=[], rounds=[], pos=-1
+const pref='dinner-single:'+location.hash
+let names=[], rounds=[], pos=-1, key, sofaCount
 try{names=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(location.hash.slice(1)),c=>c.charCodeAt(0))).split(',')}catch{}
-try{rounds=JSON.parse(localStorage.getItem(key)||'[]').map(a=>a.length===8?a.filter(id=>id!==7):a);pos=rounds.length-1}catch{}
-const pick=a=>a[Math.floor(Math.random()*a.length)]
-const table=i=>[0,0,1,1,0,1,1][i]
+const layout=$('#layout')
+for(const back of [3,2,4])for(const l of [1,0,2])for(const r of [1,0,2]){
+ const f=7-back-l-r
+ if(f<0||f>4)continue
+ layout.add(new Option('奥'+back+'人　左'+l+'人　右'+r+'人　手前'+f+'人',[back,l,r,f].join('')))
+}
+try{const saved=localStorage.getItem(pref);if(saved&&[...layout.options].some(o=>o.value===saved))layout.value=saved}catch{}
+function configure(){
+ const [b,l,r,f]=[...layout.value].map(Number)
+ sofaCount=b
+ for(const [s,n] of [['.sofa',b],['.left',l],['.right',r],['.front',f]])$(s).innerHTML='<div class="guest">？</div>'.repeat(n)
+ $('.plates').innerHTML='<i></i>'.repeat(b)
+ $('.dishes').innerHTML='<i></i>'.repeat(f)
+ key=pref+':'+layout.value
+ rounds=[]
+ try{rounds=JSON.parse(localStorage.getItem(key)||'[]');localStorage.setItem(pref,layout.value)}catch{}
+ pos=rounds.length-1
+ render()
+}
+layout.onchange=()=>{configure();$('details').open=false}
 function lottery(old){
- // IDs 0 and 1 are sofa guests. Only seven guest seats enter the draw.
  const choices=[]
  function visit(a,left){
  if(!left.length){choices.push(a);return}
  const i=a.length
  for(const id of left){
- if(id<2 && (i>=4 || (i%2 && a[i-1]<2)))continue
- if(i<4 && i%2 && a[i-1]>=2 && id>=2)continue
- if(old && (old[i]===id || (id<2 && table(old.indexOf(id))===table(i))))continue
+ if(id<2 && i>=sofaCount)continue
+ if(old && old[i]===id)continue
  visit([...a,id],left.filter(x=>x!==id))
  }
  }
  visit([],[0,1,2,3,4,5,6])
- if(!old)return pick(choices)
- // Minimize repeated pairs of tablemates.
- const scores=choices.map(a=>{
- let n=0
- for(let x=0;x<7;x++)for(let y=0;y<x;y++)
- if(table(a.indexOf(x))===table(a.indexOf(y)) && table(old.indexOf(x))===table(old.indexOf(y)))n++
- return n
- })
- const min=Math.min(...scores)
- return pick(choices.filter((_,i)=>scores[i]===min))
+ return choices[Math.floor(Math.random()*choices.length)]
 }
 function render(){
  const a=rounds[pos], past=pos<rounds.length-1
@@ -132,7 +138,7 @@ $('#draw').onclick=()=>{
  else if(rounds.length)confirmChange(false)
  else update([lottery()])
 }
-if(names.length===7&&names.every(n=>n.length===2))render()
-else{$('#draw').hidden=true;$('#status').textContent='幹事から届いた専用リンクを開いてね'}
+if(names.length===7&&names.every(n=>n.length===2))configure()
+else{$('details').hidden=true;$('#draw').hidden=true;$('#status').textContent='幹事から届いた専用リンクを開いてね'}
 </script>
 </html>
