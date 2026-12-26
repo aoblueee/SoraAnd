@@ -42,6 +42,7 @@ dialog{border:0;border-radius:18px;color:inherit;padding:24px;max-width:90%;back
 dialog::backdrop{background:#14233588}
 dialog button{border-radius:10px;padding:12px;background:#eee5d6}
 dialog button:last-child{background:#ae4528;color:white}
+small:empty{display:none}
 small{display:block;font-size:12px;margin-top:14px;color:#766858}
 @media(max-height:720px){main{padding-top:10px;max-width:370px}h1{font-size:24px;margin:3px}p{margin:4px 0 10px}#draw{margin-top:10px;padding:12px}nav{margin-top:6px}}
 </style>
@@ -59,7 +60,7 @@ small{display:block;font-size:12px;margin-top:14px;color:#766858}
 </div>
 <button id="draw"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h2c6 0 8 14 14 14h2m-3-3 3 3-3 3M3 19h2q3 0 5-4m4-6q2-4 5-4h2m-3-3 3 3-3 3"/></svg><span>席を決める</span></button>
 <nav hidden><button id="prev">前の席を見る</button><button id="reset">最初から</button></nav>
-<small>左端の丸椅子は空席 ｜ 各卓のソファに女性1人ずつ</small>
+<small role="status"></small>
 </main>
 <dialog><strong></strong><p></p><nav><button id="cancel">キャンセル</button><button id="ok">決定</button></nav></dialog>
 <script>
