@@ -54,40 +54,40 @@ small{display:block;font-size:12px;margin-top:14px;color:#766858}
 <div class="label back">奥の壁・ソファ席</div>
 <div class="row sofa"></div>
 <div class="tables"></div>
-<div class="row front"></div>
+<div class="row front"><div class="seat empty">空席</div></div>
 <div class="label aisle">手前の丸椅子・通路側</div>
 </div>
 <button id="draw"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h2c6 0 8 14 14 14h2m-3-3 3 3-3 3M3 19h2q3 0 5-4m4-6q2-4 5-4h2m-3-3 3 3-3 3"/></svg><span>席を決める</span></button>
 <nav hidden><button id="prev">前の席を見る</button><button id="reset">最初から</button></nav>
-<small>7人・2卓 ｜ 各卓のソファに女性1人ずつ</small>
+<small>左端の丸椅子は空席 ｜ 各卓のソファに女性1人ずつ</small>
 </main>
 <dialog><strong></strong><p></p><nav><button id="cancel">キャンセル</button><button id="ok">決定</button></nav></dialog>
 <script>
 const $=s=>document.querySelector(s)
 for(const side of ['左','右']) $('.tables').innerHTML+='<div class="table"><i></i><i></i><b>'+side+'の卓</b><i></i><i></i></div>'
-for(const row of ['.sofa','.front']) $(row).innerHTML='<div class="seat">？</div>'.repeat(4)
-const vacantIndex=4 // First stool on the left, facing the wall
+const slot='<div class="seat guest">？</div>'
+$('.sofa').innerHTML=slot.repeat(4)
+$('.front').insertAdjacentHTML('beforeend',slot.repeat(3))
 const key='dinner-v2:'+location.hash
 let names=[], rounds=[], pos=-1
 try{names=new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(atob(location.hash.slice(1)),c=>c.charCodeAt(0))).split(',')}catch{}
-try{rounds=JSON.parse(localStorage.getItem(key)||'[]');pos=rounds.length-1}catch{}
+try{rounds=JSON.parse(localStorage.getItem(key)||'[]').map(a=>a.length===8?a.filter(id=>id!==7):a);pos=rounds.length-1}catch{}
 const pick=a=>a[Math.floor(Math.random()*a.length)]
-const table=i=>(i%4)>>1
+const table=i=>[0,0,1,1,0,1,1][i]
 function lottery(old){
- // IDs 0 and 1 are sofa guests. ID 7 is the vacant seat.
+ // IDs 0 and 1 are sofa guests. Only seven guest seats enter the draw.
  const choices=[]
  function visit(a,left){
  if(!left.length){choices.push(a);return}
  const i=a.length
  for(const id of left){
- if((i===vacantIndex)!==(id===7))continue
  if(id<2 && (i>=4 || (i%2 && a[i-1]<2)))continue
  if(i<4 && i%2 && a[i-1]>=2 && id>=2)continue
- if(old && id!==7 && (old[i]===id || (id<2 && table(old.indexOf(id))===table(i))))continue
+ if(old && (old[i]===id || (id<2 && table(old.indexOf(id))===table(i))))continue
  visit([...a,id],left.filter(x=>x!==id))
  }
  }
- visit([],[0,1,2,3,4,5,6,7])
+ visit([],[0,1,2,3,4,5,6])
  if(!old)return pick(choices)
  // Minimize repeated pairs of tablemates.
  const scores=choices.map(a=>{
@@ -101,10 +101,9 @@ function lottery(old){
 }
 function render(){
  const a=rounds[pos], past=pos<rounds.length-1
- document.querySelectorAll('.seat').forEach((el,i)=>{
- el.textContent=i===vacantIndex?'空席':a?names[a[i]]:'？'
- el.classList.toggle('empty',i===vacantIndex)
- if(i!==vacantIndex&&a&&!matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:250,delay:i*45,fill:'backwards'})
+ document.querySelectorAll('.guest').forEach((el,i)=>{
+ el.textContent=a?names[a[i]]:'？'
+ if(a&&!matchMedia('(prefers-reduced-motion: reduce)').matches)el.animate([{opacity:0,transform:'translateY(5px)'},{opacity:1,transform:'none'}],{duration:250,delay:i*45,fill:'backwards'})
  })
  $('#status').textContent=(a?(pos+1)+'回目'+(past?'（前の席）':'')+' ｜ ':'')+'写真と同じ向きで、奥の壁を見てね'
  $('#draw span').textContent=past?'今の席に戻る':a?'席替えする':'席を決める'
